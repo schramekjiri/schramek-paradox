@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Schrámkův paradox – Originální šachová úloha</title>
+
+    <link rel="icon" type="image/png" href="favicon-32.png">
+
+    <meta name="description" content="Schrámkův paradox je originální šachová úloha Jiřího Schrámka založená na dvou jezdcích, speciálním pravidle Jokera a dokonalé hře. Dokážete určit její výsledek?">
+
+    <meta property="og:title" content="Schrámkův paradox">
+    <meta property="og:description" content="Originální šachová úloha vytvořená Jiřím Schrámkem. Dokážete vyřešit tento paradox?">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/png" href="imagess/favicon.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #111315;
+            color: #c1c6ca;
+            line-height: 1.8;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(135deg, #202427, #111315);
+            text-align: center;
+            padding: 65px 20px 50px;
+            border-bottom: 1px solid #343a3f;
+        }
+
+        header h1 {
+            color: #d6b46a;
+            font-size: 42px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        header .subtitle {
+            color: #aeb4b9;
+            font-size: 17px;
+            margin-bottom: 22px;
+        }
+
+        .article-meta {
+            color: #858d93;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 18px 15px;
+            background-color: #171a1d;
+            border-bottom: 1px solid #343a3f;
+        }
+
+        nav a {
+            color: #c1c6ca;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d6b46a;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1000px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .article-content {
+            background-color: #1d2226;
+            border: 1px solid #343a3f;
+            border-radius: 12px;
+            padding: 45px 55px;
+        }
+
+        .article-content h2 {
+            color: #d6b46a;
+            font-size: 25px;
+            font-weight: 600;
+            margin-top: 45px;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        .article-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .article-content h3 {
+            color: #e0c47f;
+            font-size: 19px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 12px;
+        }
+
+        .article-content p {
+            color: #c1c6ca;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .article-content strong {
+            color: #e0c47f;
+            font-weight: 600;
+        }
+
+        .article-content ul {
+            margin: 10px 0 25px 25px;
+            padding-left: 10px;
+        }
+
+        .article-content li {
+            color: #c1c6ca;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 7px;
+        }
+
+        /* ARTICLE INTRO */
+
+        .article-lead {
+            color: #d0d4d7;
+            font-size: 17px;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        /* HIGHLIGHTED TEXT */
+
+        .highlight {
+            color: #e0c47f;
+            font-weight: 600;
+        }
+
+        .center-text {
+            text-align: center !important;
+        }
+
+        /* IMAGES */
+
+        .article-image {
+            margin: 35px auto;
+            text-align: center;
+        }
+
+        .article-image img {
+            display: block;
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+            margin: 0 auto;
+            border-radius: 9px;
+            border: 1px solid #343a3f;
+        }
+
+        /* QUOTE / CHALLENGE */
+
+        .challenge-box {
+            margin: 25px 0;
+            padding: 22px 25px;
+            background-color: #171a1d;
+            border-left: 3px solid #d6b46a;
+            border-radius: 5px;
+        }
+
+        .challenge-box p {
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .challenge-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ORIGINAL PUBLICATION */
+
+        .original-publication {
+            margin-top: 50px;
+            padding: 30px 25px;
+            background-color: #171a1d;
+            border: 1px solid #343a3f;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .original-publication h2 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .original-publication p {
+            text-align: center;
+        }
+
+        .original-publication a {
+            display: inline-block;
+            color: #111315;
+            background-color: #d6b46a;
+            padding: 11px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .original-publication a:hover {
+            background-color: #e5c982;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #0b0d0e;
+            border-top: 1px solid #343a3f;
+            text-align: center;
+            padding: 25px 15px;
+            color: #777e83;
+            font-size: 13px;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        footer a {
+            color: #d6b46a;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+            header {
+                padding: 45px 15px 35px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            header .subtitle {
+                font-size: 15px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            main {
+                margin: 30px auto;
+                padding: 0 12px;
+            }
+
+            .article-content {
+                padding: 25px 20px;
+            }
+
+            .article-content h2 {
+                font-size: 22px;
+                margin-top: 35px;
+            }
+
+            .article-content h3 {
+                font-size: 18px;
+            }
+
+            .article-content p,
+            .article-content li {
+                font-size: 15px;
+                text-align: left;
+            }
+
+            .article-lead {
+                font-size: 16px;
+            }
+
+            .challenge-box {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>Schrámkův paradox</h1>
+
+        <p class="subtitle">
+            Originální šachová úloha od Jiřího Schrámka
+        </p>
+
+        <div class="article-meta">
+            <p>Autor: Jiří Schrámek</p>
+            <p>Datum zveřejnění: 18. září 2026</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="index.html">Hlavní stránka</a>
+        <a href="czech.html">Čeština</a>
+        <a href="spanish.html">Español</a>
+    </nav>
+
+    <!-- ARTICLE -->
+
+    <main>
+        <article class="article-content">
+
+            <p class="article-lead">
+                Nová šachová úloha založená na dvou jezdcích,
+                jedinečném pravidle Jokera a dokonalé hře.
+            </p>
+
+            <!-- INTRODUCTION -->
+
+            <h2>Úvod</h2>
+
+            <p>
+                Na první pohled tato pozice připomíná jen stěží šachovou partii.
+            </p>
+
+            <p>
+                Žádní králové. Žádné dámy, věže, střelci ani pěšci.
+            </p>
+
+            <p>
+                Pouze dva jezdci.
+            </p>
+
+            <p>
+                Jeden stojí na poli a1. Druhý na poli h1.
+            </p>
+
+            <p>
+                A přesto z této mimořádně jednoduché pozice vzniká hra,
+                ve které může jediný tah rozhodnout o jejím celkovém výsledku.
+            </p>
+
+            <p>
+                Bílý se snaží dostat na pole h8 nebo zajmout černého jezdce.
+                Černý se mu v tom naopak snaží zabránit.
+            </p>
+
+            <p>
+                Černý má však ještě jednu možnost.
+            </p>
+
+            <p class="highlight">
+                Jediného Jokera.
+            </p>
+
+            <p>
+                A právě tato schopnost zásadně mění způsob,
+                jakým je nutné k celé pozici přistupovat.
+            </p>
+
+            <p>
+                Vítejte ve Schrámkově paradoxu.
+            </p>
+
+
+            <!-- STARTING POSITION -->
+
+            <h2>Výchozí pozice</h2>
+
+            <p>
+                Výchozí postavení je velmi jednoduché:
+            </p>
+
+            <ul>
+                <li>Bílý jezdec: a1</li>
+                <li>Černý jezdec: h1</li>
+                <li>Bílý začíná.</li>
+                <li>Na šachovnici se nenacházejí žádné další figury.</li>
+            </ul>
+
+            <p>
+                Oba jezdci se pohybují podle standardních šachových pravidel.
+            </p>
+
+            <p>
+                To je však teprve začátek.
+            </p>
+
+
+            <!-- RULES -->
+
+            <h2>Pravidla Schrámkova paradoxu</h2>
+
+            <p>
+                Aby bylo možné problém správně vyřešit,
+                je nutné nejprve přesně definovat jeho pravidla.
+            </p>
+
+
+            <!-- RULE 1 -->
+
+            <h3>1. Pohyb jezdců</h3>
+
+            <p>
+                Oba jezdci se pohybují stejně jako v klasických šachách.
+            </p>
+
+            <p>
+                Jezdec táhne o dvě pole jedním směrem a následně
+                o jedno pole kolmo k tomuto směru.
+            </p>
+
+
+            <!-- RULE 2 -->
+
+            <h3>2. Pořadí tahů</h3>
+
+            <p>
+                Bílý začíná.
+            </p>
+
+            <p class="center-text highlight">
+                Bílý → Černý → Bílý → Černý → …
+            </p>
+
+            <p>
+                Každý běžný tah se skládá z jednoho tahu jezdce.
+            </p>
+
+
+            <!-- RULE 3 -->
+
+            <h3>3. Zajetí soupeřova jezdce</h3>
+
+            <p>
+                Jezdec může vstoupit na pole obsazené soupeřovým
+                jezdcem a zajmout ho.
+            </p>
+
+            <p>
+                Zajetí soupeřova jezdce okamžitě ukončuje hru.
+            </p>
+
+            <p>
+                Strana, která soupeřova jezdce zajme, vítězí.
+            </p>
+
+            <!-- WHITE OBJECTIVE -->
+
+            <h3>Cíl bílého</h3>
+
+            <p>
+                Bílý má dvě možnosti, jak zvítězit.
+            </p>
+
+            <p>
+                <strong>1. Zajetí černého jezdce</strong>
+            </p>
+
+            <p>
+                Pokud bílý vstoupí na pole obsazené černým jezdcem,
+                okamžitě vítězí.
+            </p>
+
+            <p>
+                <strong>2. Dosažení pole h8</strong>
+            </p>
+
+            <p>
+                Bílý může zvítězit také dosažením pole h8.
+            </p>
+
+            <p>
+                Tato možnost má však důležitou podmínku.
+            </p>
+
+            <p>
+                Samotné dosažení pole h8 ještě automaticky
+                neznamená vítězství bílého.
+            </p>
+
+            <p>
+                Pokud může černý při svém následujícím běžném tahu
+                zajmout bílého jezdce na poli h8, vítězí černý.
+            </p>
+
+            <p>
+                Pokud černý bílého jezdce na poli h8 svým následujícím
+                běžným tahem zajmout nemůže, bílý okamžitě vítězí.
+            </p>
+
+
+            <!-- JOKER -->
+
+            <h3>Černý Joker</h3>
+
+            <p>
+                Černý má během celé hry k dispozici přesně jednoho Jokera.
+            </p>
+
+            <p>
+                Jokera lze použít až poté, co černý odehrál tři běžné tahy.
+            </p>
+
+            <p>
+                Jeho použití je dobrovolné.
+            </p>
+
+            <p>
+                Při využití Jokera provede černý dva po sobě jdoucí
+                běžné tahy jezdcem během jediného tahu.
+            </p>
+
+            <p>
+                Poté hra pokračuje standardním způsobem a na tahu je bílý.
+            </p>
+
+            <p>
+                Jokera lze během celé hry využít pouze jednou.
+            </p>
+
+            <p>
+                Joker tedy nepředstavuje pouze obyčejný tah navíc.
+            </p>
+
+            <p>
+                Černý ho může využít k dosažení nové pozice během
+                jediného tahu, k přípravě budoucí příležitosti nebo
+                k zásadní změně taktické situace na šachovnici.
+            </p>
+
+            <p>
+                Důležité proto není pouze to, kam by měl jezdec táhnout,
+                ale také kdy je nejvhodnější Jokera využít.
+            </p>
+
+
+            <!-- JOKER LIMITATIONS -->
+
+            <h3>Omezení Jokera</h3>
+
+            <p>
+                Použití Jokera podléhá několika důležitým omezením:
+            </p>
+
+            <ul>
+                <li>Černý ho může využít pouze jednou.</li>
+
+                <li>
+                    Použít ho lze až po třetím běžném tahu černého.
+                </li>
+
+                <li>
+                    První tah Jokera může zajmout bílého jezdce.
+                    Pokud k tomu dojde, černý okamžitě vítězí
+                    a druhý tah se již neprovádí.
+                </li>
+
+                <li>
+                    Pokud první tah bílého jezdce nezajme,
+                    následuje druhý tah.
+                </li>
+
+                <li>
+                    Druhý tah Jokera nesmí zajmout bílého jezdce.
+                </li>
+
+                <li>
+                    Černý nesmí pomocí Jokera zajmout bílého jezdce
+                    na poli h8. O úspěchu bílého postupu na toto pole
+                    rozhoduje pouze následující běžný tah černého.
+                </li>
+
+                <li>
+                    Pokud bílý dosáhne pole h8 a podle stanovených
+                    pravidel není okamžitě poražen, případný
+                    nevyužitý Joker propadá.
+                </li>
+            </ul>
+
+            <p>
+                Poslední pravidlo je důležité.
+            </p>
+
+            <p>
+                Černý si nemůže Jokera ponechat a následně ho použít
+                proti bílému poté, co bílý úspěšně dosáhl pole h8.
+            </p>
+
+
+            <!-- DRAW -->
+
+            <h3>Remíza opakováním pozice</h3>
+
+            <p>
+                Hra může skončit také remízou.
+            </p>
+
+            <p>
+                Pokud se stejná pozice objeví třikrát,
+                partie končí remízou.
+            </p>
+
+            <p>
+                Pozice se považuje za stejnou, pokud platí
+                všechny následující podmínky:
+            </p>
+
+            <ul>
+                <li>Bílý jezdec se nachází na stejném poli.</li>
+
+                <li>Černý jezdec se nachází na stejném poli.</li>
+
+                <li>
+                    Stav Jokera je totožný – buď je stále k dispozici,
+                    nebo již byl využit.
+                </li>
+            </ul>
+
+            <p>
+                Jedno ani dvě opakování pozice neznamenají
+                okamžitou remízu.
+            </p>
+
+            <!-- THE MAIN QUESTION -->
+
+            <h2>A nyní přichází skutečná otázka</h2>
+
+            <p>
+                Pravidla jsou jednoduchá.
+            </p>
+
+            <p>
+                Výchozí pozice je jednoduchá.
+            </p>
+
+            <p>
+                Na šachovnici se nacházejí pouze dvě figury.
+            </p>
+
+            <p>
+                Jaký je však skutečný výsledek této hry?
+            </p>
+
+            <p>
+                Kdo zvítězí při dokonalé hře obou stran?
+            </p>
+
+            <p>Bílý?</p>
+
+            <p>Černý?</p>
+
+            <p>
+                Nebo je Schrámkův paradox při dokonalé hře remízou?
+            </p>
+
+            <p>
+                Právě na tuto otázku musí řešitel najít odpověď.
+            </p>
+
+
+            <!-- CHALLENGE -->
+
+            <h2>Výzva pro řešitele</h2>
+
+            <p>
+                Určete výsledek Schrámkova paradoxu za předpokladu
+                dokonalé hry obou stran.
+            </p>
+
+            <p>
+                Řešitel musí zjistit, zda:
+            </p>
+
+            <ul>
+                <li>zvítězí bílý,</li>
+                <li>zvítězí černý,</li>
+                <li>nebo při dokonalé hře obou stran vznikne remíza.</li>
+            </ul>
+
+            <p>
+                Výsledek musí být podložen konkrétní variantou nebo
+                strategií, která prokazuje správnost tvrzeného výsledku.
+            </p>
+
+            <p>
+                Není nutné vysvětlovat každý jednotlivý tah, pokud je
+                jeho účel z předložené varianty zřejmý. Důležité
+                alternativy a kritické pozice by však měly být
+                vysvětleny dostatečně podrobně, aby bylo patrné,
+                proč strategie funguje a proč soupeř nemůže výsledek změnit.
+            </p>
+
+            <p>
+                Pouhé tvrzení:
+            </p>
+
+                <p>
+                    „Bílý vyhraje.“
+                </p>
+
+            <p>
+                proto nestačí.
+            </p>
+
+            <p class="highlight">
+                Je nutné dokázat proč.
+            </p>
+
+
+            <!-- SOLVE THE PARADOX -->
+
+            <h2>Dokážete Schrámkův paradox vyřešit?</h2>
+
+            <p>
+                Schrámkův paradox není typickou šachovou úlohou,
+                ve které stačí najít nejlepší tah.
+            </p>
+
+            <p>
+                Nejde o nalezení jediné taktické kombinace.
+            </p>
+
+            <p>
+                Skutečnou výzvou je pochopit celou hru a určit její
+                výsledek za předpokladu, že oba hráči hrají dokonale.
+            </p>
+
+            <p>
+                To znamená zvažovat nejen vlastní možnosti,
+                ale také důležité odpovědi soupeře.
+            </p>
+
+            <p>
+                A především zjistit, jakou roli ve hře skutečně
+                hraje jediný Joker černého.
+            </p>
+
+            <p>
+                Pokud si myslíte, že znáte odpověď,
+                pokuste se ji dokázat.
+            </p>
+
+            <p>
+                Dokážete najít vítěznou strategii?
+            </p>
+
+            <p>
+                Nebo dokážete, že vítězství není možné?
+            </p>
+
+
+            <!-- STATUS -->
+
+            <h2>Stav úlohy</h2>
+
+            <p>
+                Tento článek představuje Schrámkův paradox
+                jako otevřenou šachovou úlohu.
+            </p>
+
+            <p>
+                Výsledek zde záměrně není zveřejněn.
+            </p>
+
+            <p>
+                Cílem je dát šachistům příležitost analyzovat problém,
+                hledat vlastní strategii a následně se ji pokusit
+                přesvědčivě dokázat.
+            </p>
+
+            <p>
+                Budoucí řešení bude možné porovnávat s původními
+                pravidly a výchozí pozicí uvedenými v tomto článku.
+            </p>
+
+
+            <!-- AUTHOR -->
+
+            <h2>Autor</h2>
+
+            <p>
+                <strong style="color: #c1c6ca;;">Jiří Schrámek</strong>
+            </p>
+
+            <p>
+                Autor a tvůrce Schrámkova paradoxu.
+            </p>
+
+            <p>
+                Schrámkův paradox je originální šachová úloha založená
+                na minimalistické pozici, přesně definovaných pravidlech
+                a otázce výsledku hry při dokonalé hře obou stran.
+            </p>
+
+            <p>
+                © 2026 Jiří Schrámek. Všechna práva vyhrazena.
+            </p>
+
+            <p>
+                <em>The Schramek Paradox / Schrámkův paradox</em>
+            </p>
+
+            <p>
+                Děkuji za pozornost a za čas, který jste věnovali
+                prozkoumání Schrámkova paradoxu.
+            </p>
+
+
+            <!-- SOURCES -->
+
+            <h2>Zdroje</h2>
+
+            <p>
+                FIDE. Pravidla šachu FIDE.
+            </p>
+
+            <p>
+                Použito jako referenční zdroj pro standardní
+                šachová pravidla a pohyb jezdce.
+            </p>
+
+
+            <!-- ORIGINAL ARTICLE -->
+
+            <div class="original-publication">
+
+                <h2>Původní publikace</h2>
+
+                <p>
+                    Anglická verze Schrámkova paradoxu byla
+                    původně publikována na Chess.com.
+                </p>
+
+                <a
+                    href="https://www.chess.com/blog/gigarcz/the-schramek-paradox-can-you-solve-this-chess-puzzle"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Přečíst původní článek na Chess.com
+                </a>
+
+            </div>
+
+        </article>
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            Schrámkův paradox | Vytvořil Jiří Schrámek
+        </p>
+
+        <p>
+            <a href="index.html">Zpět na hlavní stránku</a>
+        </p>
+    </footer>
+
+</body>
+</html>

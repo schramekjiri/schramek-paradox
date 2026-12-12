@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>La paradoja de Schrámek – Problema de ajedrez original</title>
+
+    <link rel="icon" type="image/png" href="favicon-32.png">
+
+    <meta name="description" content="La paradoja de Schrámek es un problema de ajedrez original creado por Jiří Schrámek, basado en dos caballos, una regla especial llamada Joker y el juego perfecto. ¿Puedes determinar su resultado?">
+
+    <meta property="og:title" content="La paradoja de Schrámek">
+    <meta property="og:description" content="Un problema de ajedrez original creado por Jiří Schrámek. ¿Puedes resolver esta paradoja?">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #111315;
+            color: #c1c6ca;
+            line-height: 1.8;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(135deg, #202427, #111315);
+            text-align: center;
+            padding: 65px 20px 50px;
+            border-bottom: 1px solid #343a3f;
+        }
+
+        header h1 {
+            color: #d6b46a;
+            font-size: 42px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        header .subtitle {
+            color: #aeb4b9;
+            font-size: 17px;
+            margin-bottom: 22px;
+        }
+
+        .article-meta {
+            color: #858d93;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 18px 15px;
+            background-color: #171a1d;
+            border-bottom: 1px solid #343a3f;
+        }
+
+        nav a {
+            color: #c1c6ca;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d6b46a;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1000px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .article-content {
+            background-color: #1d2226;
+            border: 1px solid #343a3f;
+            border-radius: 12px;
+            padding: 45px 55px;
+        }
+
+        .article-content h2 {
+            color: #d6b46a;
+            font-size: 25px;
+            font-weight: 600;
+            margin-top: 45px;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        .article-content h2:first-child {
+            margin-top: 0;
+        }
+
+        .article-content h3 {
+            color: #e0c47f;
+            font-size: 19px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 12px;
+        }
+
+        .article-content p {
+            color: #c1c6ca;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .article-content strong {
+            color: #e0c47f;
+            font-weight: 600;
+        }
+
+        .article-content ul {
+            margin: 10px 0 25px 25px;
+            padding-left: 10px;
+        }
+
+        .article-content li {
+            color: #c1c6ca;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 7px;
+        }
+
+        /* ARTICLE INTRO */
+
+        .article-lead {
+            color: #d0d4d7;
+            font-size: 17px;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        /* HIGHLIGHTED TEXT */
+
+        .highlight {
+            color: #e0c47f;
+            font-weight: 600;
+        }
+
+        .center-text {
+            text-align: center !important;
+        }
+
+        /* ORIGINAL PUBLICATION */
+
+        .original-publication {
+            margin-top: 50px;
+            padding: 30px 25px;
+            background-color: #171a1d;
+            border: 1px solid #343a3f;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .original-publication h2 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .original-publication p {
+            text-align: center;
+        }
+
+        .original-publication a {
+            display: inline-block;
+            color: #111315;
+            background-color: #d6b46a;
+            padding: 11px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .original-publication a:hover {
+            background-color: #e5c982;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #0b0d0e;
+            border-top: 1px solid #343a3f;
+            text-align: center;
+            padding: 25px 15px;
+            color: #777e83;
+            font-size: 13px;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        footer a {
+            color: #d6b46a;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+            header {
+                padding: 45px 15px 35px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            header .subtitle {
+                font-size: 15px;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            main {
+                margin: 30px auto;
+                padding: 0 12px;
+            }
+
+            .article-content {
+                padding: 25px 20px;
+            }
+
+            .article-content h2 {
+                font-size: 22px;
+                margin-top: 35px;
+            }
+
+            .article-content h3 {
+                font-size: 18px;
+            }
+
+            .article-content p,
+            .article-content li {
+                font-size: 15px;
+                text-align: left;
+            }
+
+            .article-lead {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>La paradoja de Schrámek</h1>
+
+        <p class="subtitle">
+            Un problema de ajedrez original creado por Jiří Schrámek
+        </p>
+
+        <div class="article-meta">
+            <p>Creado por: Jiří Schrámek</p>
+            <p>Fecha de publicación: 18 de septiembre de 2026</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="czech.html">Čeština</a>
+        <a href="spanish.html">Español</a>
+    </nav>
+
+    <!-- ARTICLE -->
+
+    <main>
+        <article class="article-content">
+
+            <p class="article-lead">
+                Un nuevo problema de ajedrez basado en dos caballos,
+                una regla especial llamada Joker y el juego perfecto.
+            </p>
+
+            <!-- INTRODUCTION -->
+
+            <h2>Introducción</h2>
+
+            <p>
+                A primera vista, esta posición apenas parece una partida de ajedrez.
+            </p>
+
+            <p>
+                No hay reyes. No hay damas, torres, alfiles ni peones.
+            </p>
+
+            <p>
+                Solo hay dos caballos.
+            </p>
+
+            <p>
+                Uno se encuentra en a1. El otro, en h1.
+            </p>
+
+            <p>
+                Y, sin embargo, de esta posición extraordinariamente sencilla
+                surge un juego en el que un solo movimiento puede determinar
+                el resultado de toda la partida.
+            </p>
+
+            <p>
+                Las blancas intentan llegar a h8 o capturar el caballo negro.
+                Las negras, por su parte, intentan impedírselo.
+            </p>
+
+            <p>
+                Pero las negras cuentan con una opción más.
+            </p>
+
+            <p class="highlight">
+                Un único Joker.
+            </p>
+
+            <p>
+                Y esa capacidad cambia por completo la forma en que hay
+                que abordar toda la posición.
+            </p>
+
+            <p>
+                Bienvenidos a la Paradoja de Schrámek.
+            </p>
+
+            <!-- STARTING POSITION -->
+
+            <h2>La posición inicial</h2>
+
+            <p>
+                La posición inicial es muy sencilla:
+            </p>
+
+            <ul>
+                <li>Caballo blanco: a1</li>
+                <li>Caballo negro: h1</li>
+                <li>Las blancas juegan primero.</li>
+                <li>No hay ninguna otra pieza en el tablero.</li>
+            </ul>
+
+            <p>
+                Ambos caballos se mueven según las reglas habituales del ajedrez.
+            </p>
+
+            <p>
+                Pero eso es solo el principio.
+            </p>
+
+            <!-- RULES -->
+
+            <h2>Las reglas de la Paradoja de Schrámek</h2>
+
+            <p>
+                Para resolver el problema correctamente, primero es necesario
+                definir sus reglas con precisión.
+            </p>
+
+            <!-- RULE 1 -->
+
+            <h3>1. Movimiento de los caballos</h3>
+
+            <p>
+                Ambos caballos se mueven exactamente igual que en el ajedrez tradicional.
+            </p>
+
+            <p>
+                El caballo se desplaza dos casillas en una dirección y después
+                una casilla en dirección perpendicular.
+            </p>
+
+            <!-- RULE 2 -->
+
+            <h3>2. Orden de los turnos</h3>
+
+            <p>
+                Las blancas juegan primero.
+            </p>
+
+            <p class="center-text highlight">
+                Blancas → Negras → Blancas → Negras → …
+            </p>
+
+            <p>
+                Cada turno normal consiste en un único movimiento de caballo.
+            </p>
+
+            <!-- RULE 3 -->
+
+            <h3>3. Captura del caballo rival</h3>
+
+            <p>
+                Un caballo puede desplazarse a una casilla ocupada por el caballo
+                contrario y capturarlo.
+            </p>
+
+            <p>
+                La captura del caballo rival pone fin a la partida inmediatamente.
+            </p>
+
+            <p>
+                Gana el jugador que captura el caballo contrario.
+            </p>
+
+            <!-- WHITE OBJECTIVE -->
+
+            <h3>Objetivo de las blancas</h3>
+
+            <p>
+                Las blancas tienen dos formas de ganar.
+            </p>
+
+            <p>
+                <strong>1. Capturar el caballo negro</strong>
+            </p>
+
+            <p>
+                Si las blancas se desplazan a la casilla ocupada por el caballo negro,
+                ganan inmediatamente.
+            </p>
+
+            <p>
+                <strong>2. Llegar a h8</strong>
+            </p>
+
+            <p>
+                Las blancas también pueden ganar llegando a la casilla h8.
+            </p>
+
+            <p>
+                Sin embargo, esta posibilidad tiene una condición importante.
+            </p>
+
+            <p>
+                Llegar a h8 no significa automáticamente que las blancas hayan ganado.
+            </p>
+
+            <p>
+                Si las negras pueden capturar el caballo blanco situado en h8
+                con su siguiente movimiento normal, las negras ganan.
+            </p>
+
+            <p>
+                Si las negras no pueden capturar el caballo blanco en h8
+                con su siguiente movimiento normal, las blancas ganan inmediatamente.
+            </p>
+
+            <!-- JOKER -->
+
+            <h3>El Joker de las negras</h3>
+
+            <p>
+                Las negras disponen de exactamente un Joker para toda la partida.
+            </p>
+
+            <p>
+                El Joker solo puede utilizarse después de que las negras
+                hayan realizado tres movimientos normales.
+            </p>
+
+            <p>
+                Su utilización es opcional.
+            </p>
+
+            <p>
+                Cuando las negras utilizan el Joker, realizan dos movimientos
+                consecutivos normales de caballo durante un mismo turno.
+            </p>
+
+            <p>
+                Después, la partida continúa con normalidad y les corresponde
+                jugar a las blancas.
+            </p>
+
+            <p>
+                El Joker solo puede utilizarse una vez durante toda la partida.
+            </p>
+
+            <p>
+                Por tanto, el Joker no es simplemente un movimiento adicional gratuito.
+            </p>
+
+            <p>
+                Las negras pueden utilizarlo para alcanzar una nueva posición
+                en un solo turno, preparar una oportunidad futura o cambiar
+                radicalmente la situación táctica del tablero.
+            </p>
+
+            <p>
+                Por eso, no solo importa dónde debe moverse el caballo,
+                sino también cuándo conviene utilizar el Joker.
+            </p>
+
+            <!-- JOKER LIMITATIONS -->
+
+            <h3>Restricciones del Joker</h3>
+
+            <p>
+                El uso del Joker está sujeto a varias restricciones importantes:
+            </p>
+
+            <ul>
+                <li>Las negras solo pueden utilizarlo una vez.</li>
+
+                <li>
+                    Solo pueden hacerlo después de su tercer movimiento normal.
+                </li>
+
+                <li>
+                    El primer movimiento del Joker puede capturar el caballo blanco.
+                    Si esto ocurre, las negras ganan inmediatamente y el segundo
+                    movimiento no se realiza.
+                </li>
+
+                <li>
+                    Si el primer movimiento no captura al caballo blanco,
+                    se realiza el segundo.
+                </li>
+
+                <li>
+                    El segundo movimiento del Joker no puede capturar el caballo blanco.
+                </li>
+
+                <li>
+                    Las negras no pueden utilizar el Joker para capturar el caballo
+                    blanco en h8. Solo el siguiente movimiento normal de las negras
+                    determina si la llegada de las blancas a h8 tiene éxito.
+                </li>
+
+                <li>
+                    Si las blancas llegan a h8 sin ser derrotadas inmediatamente
+                    según las reglas establecidas, cualquier Joker que no se haya
+                    utilizado se pierde.
+                </li>
+            </ul>
+
+            <p>
+                Esta última regla es importante.
+            </p>
+
+            <p>
+                Las negras no pueden reservarse el Joker para utilizarlo contra
+                las blancas después de que estas hayan llegado correctamente a h8.
+            </p>
+
+            <!-- DRAW -->
+
+            <h3>Tablas por repetición de posición</h3>
+
+            <p>
+                La partida también puede terminar en tablas.
+            </p>
+
+            <p>
+                Si la misma posición aparece tres veces, la partida termina en tablas.
+            </p>
+
+            <p>
+                Se considera que una posición es la misma cuando se cumplen
+                las siguientes condiciones:
+            </p>
+
+            <ul>
+                <li>El caballo blanco está en la misma casilla.</li>
+
+                <li>El caballo negro está en la misma casilla.</li>
+
+                <li>
+                    El estado del Joker es idéntico: sigue disponible
+                    o ya se ha utilizado.
+                </li>
+            </ul>
+
+            <p>
+                Repetir una posición una o dos veces no provoca tablas inmediatamente.
+            </p>
+
+            <!-- THE MAIN QUESTION -->
+
+            <h2>Y ahora llega la verdadera pregunta</h2>
+
+            <p>
+                Las reglas son sencillas.
+            </p>
+
+            <p>
+                La posición inicial es sencilla.
+            </p>
+
+            <p>
+                Solo hay dos piezas en el tablero.
+            </p>
+
+            <p>
+                Pero ¿cuál es el resultado real de esta partida?
+            </p>
+
+            <p>
+                ¿Quién gana si ambos jugadores juegan perfectamente?
+            </p>
+
+            <p>¿Las blancas?</p>
+
+            <p>¿Las negras?</p>
+
+            <p>
+                ¿O la Paradoja de Schrámek termina en tablas con un juego perfecto?
+            </p>
+
+            <p>
+                Esa es precisamente la pregunta que debe responder quien
+                intente resolver el problema.
+            </p>
+
+            <!-- CHALLENGE -->
+
+            <h2>El reto para quien resuelva el problema</h2>
+
+            <p>
+                Determina el resultado de la Paradoja de Schrámek suponiendo
+                que ambos jugadores juegan perfectamente.
+            </p>
+
+            <p>
+                Hay que determinar si:
+            </p>
+
+            <ul>
+                <li>ganan las blancas,</li>
+                <li>ganan las negras,</li>
+                <li>o la partida termina en tablas con un juego perfecto por ambas partes.</li>
+            </ul>
+
+            <p>
+                El resultado debe estar respaldado por una variante concreta
+                o una estrategia que demuestre la validez de la conclusión.
+            </p>
+
+            <p>
+                No es necesario explicar cada movimiento individual si su propósito
+                queda claro en la variante presentada. Sin embargo, las alternativas
+                importantes y las posiciones críticas deben explicarse con suficiente
+                detalle para demostrar por qué funciona la estrategia y por qué
+                el adversario no puede cambiar el resultado.
+            </p>
+
+            <p>
+                Por tanto, afirmar simplemente:
+            </p>
+
+            <p>
+                Las blancas ganan.
+            </p>
+
+            <p>
+                no es suficiente.
+            </p>
+
+            <p class="highlight">
+                Hay que demostrar por qué.
+            </p>
+
+            <!-- SOLVE THE PARADOX -->
+
+            <h2>¿Puedes resolver la Paradoja de Schrámek?</h2>
+
+            <p>
+                La Paradoja de Schrámek no es un problema de ajedrez típico
+                en el que basta con encontrar la mejor jugada.
+            </p>
+
+            <p>
+                No se trata de encontrar una única combinación táctica.
+            </p>
+
+            <p>
+                El verdadero desafío consiste en comprender toda la partida
+                y determinar su resultado suponiendo que ambos jugadores
+                juegan perfectamente.
+            </p>
+
+            <p>
+                Esto significa tener en cuenta no solo las propias posibilidades,
+                sino también las respuestas importantes del adversario.
+            </p>
+
+            <p>
+                Y, sobre todo, determinar qué papel desempeña realmente
+                el único Joker de las negras.
+            </p>
+
+            <p>
+                Si crees que conoces la respuesta, intenta demostrarla.
+            </p>
+
+            <p>
+                ¿Puedes encontrar una estrategia ganadora?
+            </p>
+
+            <p>
+                ¿O puedes demostrar que es imposible ganar?
+            </p>
+
+            <!-- STATUS -->
+
+            <h2>Estado del problema</h2>
+
+            <p>
+                Este artículo presenta la Paradoja de Schrámek como un problema
+                de ajedrez abierto.
+            </p>
+
+            <p>
+                El resultado no se revela deliberadamente aquí.
+            </p>
+
+            <p>
+                El objetivo es ofrecer a los jugadores de ajedrez la oportunidad
+                de analizar el problema, buscar su propia estrategia e intentar
+                demostrarla de manera convincente.
+            </p>
+
+            <p>
+                Las futuras soluciones podrán compararse con las reglas originales
+                y la posición inicial presentadas en este artículo.
+            </p>
+
+            <!-- AUTHOR -->
+
+            <h2>Autor</h2>
+
+            <p>
+                <strong style="color: #c1c6ca;">Jiří Schrámek</strong>
+            </p>
+
+            <p>
+                Autor y creador de la Paradoja de Schrámek.
+            </p>
+
+            <p>
+                La Paradoja de Schrámek es un problema de ajedrez original
+                basado en una posición minimalista, unas reglas definidas
+                con precisión y la cuestión del resultado de la partida
+                bajo un juego perfecto por ambas partes.
+            </p>
+
+            <p>
+                © 2026 Jiří Schrámek. Todos los derechos reservados.
+            </p>
+
+            <p>
+                <em>The Schramek Paradox / La paradoja de Schrámek</em>
+            </p>
+
+            <p>
+                Gracias por tu atención y por dedicar tiempo a explorar
+                la Paradoja de Schrámek.
+            </p>
+
+            <!-- SOURCES -->
+
+            <h2>Fuentes</h2>
+
+            <p>
+                FIDE. Leyes del Ajedrez de la FIDE.
+            </p>
+
+            <p>
+                Utilizadas como referencia para las reglas estándar del ajedrez
+                y el movimiento del caballo.
+            </p>
+
+            <!-- ORIGINAL ARTICLE -->
+
+            <div class="original-publication">
+
+                <h2>Publicación original</h2>
+
+                <p>
+                    La versión inglesa de la Paradoja de Schrámek
+                    se publicó originalmente en Chess.com.
+                </p>
+
+                <a
+                    href="https://www.chess.com/blog/gigarcz/the-schramek-paradox-can-you-solve-this-chess-puzzle"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Leer el artículo original en Chess.com
+                </a>
+
+            </div>
+
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>
+            La paradoja de Schrámek | Creado por Jiří Schrámek
+        </p>
+
+        <p>
+            <a href="index.html">Volver a la página principal</a>
+        </p>
+    </footer>
+
+</body>
+</html>
